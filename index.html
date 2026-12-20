@@ -420,6 +420,9 @@
               <p class="text-[11px] sm:text-xs text-slate-600">Tambah/Edit majlis, urus status Buka/Tutup, atur cara, pakaian, dan nombor urusetia.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <button id="btn-toggle-select-events" onclick="toggleEventSelectMode()" class="w-full sm:w-auto bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-4 py-2.5 rounded-xl text-xs transition-all shadow-sm shrink-0 flex items-center justify-center gap-1.5">
+                <i class="fa-regular fa-square-check"></i> Pilih
+              </button>
               <button id="btn-delete-selected-events" onclick="deleteSelectedEvents()" class="hidden w-full sm:w-auto bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition-all shadow shrink-0 flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-trash-can"></i> Padam Dipilih (<span id="count-selected-events">0</span>)
               </button>
@@ -430,7 +433,7 @@
           </div>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <label class="flex items-center gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer shrink-0 select-none hover:bg-slate-50">
+            <label id="wrap-select-all-events" class="hidden flex items-center gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer shrink-0 select-none hover:bg-slate-50">
               <input type="checkbox" id="select-all-events" onchange="toggleSelectAllEvents(this.checked)" class="w-4 h-4 text-rose-600 rounded focus:ring-rose-500 cursor-pointer">
               <span>Pilih Semua</span>
             </label>
@@ -449,6 +452,9 @@
             </div>
             
             <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+              <button id="btn-toggle-select-records" onclick="toggleRecordSelectMode()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-3 py-2 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-sm flex-1 sm:flex-none">
+                <i class="fa-regular fa-square-check"></i> Pilih
+              </button>
               <button id="btn-delete-selected-records" onclick="deleteSelectedRecords()" class="hidden bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-2 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow flex-1 sm:flex-none">
                 <i class="fa-solid fa-trash-can"></i> Padam Dipilih (<span id="count-selected-records">0</span>)
               </button>
@@ -487,7 +493,7 @@
             <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-300">
-                  <th class="p-3 w-10 text-center">
+                  <th id="th-select-all-records" class="hidden p-3 w-10 text-center">
                     <input type="checkbox" id="select-all-records" onchange="toggleSelectAllRecords(this.checked)" class="w-4 h-4 text-rose-600 rounded focus:ring-rose-500 cursor-pointer" title="Pilih Semua Rekod">
                   </th>
                   <th class="p-3">Masa Rekod</th>
@@ -553,9 +559,42 @@
           <input type="text" id="modal-event-location" placeholder="Contoh: Dewan Seri Negeri, Alor Setar" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Pakaian / Kod Etika Pakaian (Pilihan)</label>
-          <input type="text" id="modal-event-pakaian" placeholder="Contoh: Baju Kebangsaan / Batik / Lounge Suit" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
+        <div class="p-3 bg-white rounded-xl border border-slate-300 space-y-2.5">
+          <label class="block text-xs font-bold text-slate-800">
+            <i class="fa-solid fa-shirt text-amber-600 mr-1"></i> Pakaian / Kod Etika Pakaian (Pilihan)
+          </label>
+
+          <!-- Lelaki -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Lelaki (Boleh pilih lebih dari satu)</label>
+            <div id="pakaian-lelaki-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Baju Melayu" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Melayu</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Baju Melayu Lengkap Bersamping" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Melayu Lengkap Bersamping</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Baju Batik" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Batik</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Lounge Suit" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Lounge Suit</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Baju Korporat" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Korporat</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Smart Casual" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Smart Casual</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Lain-lain" onchange="toggleCustomPakaian('lelaki')" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Lain-lain (Nyatakan)</label>
+            </div>
+            <input type="text" id="modal-event-pakaian-lelaki-custom" placeholder="Nyatakan pakaian lelaki lain..." class="hidden mt-1.5 w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
+            <input type="text" id="modal-event-pakaian-lelaki-nota" placeholder="Nota tambahan (cth: Lengan Panjang / Pendek / Bebas)" class="mt-1.5 w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-[11px] focus:ring-2 focus:ring-amber-500 focus:outline-none">
+          </div>
+
+          <!-- Perempuan -->
+          <div class="pt-1">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Perempuan (Boleh pilih lebih dari satu)</label>
+            <div id="pakaian-perempuan-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_perempuan" value="Baju Kurung / Kebaya Bersopan" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Kurung / Kebaya Bersopan</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_perempuan" value="Baju Kurung Batik / Kebaya Batik" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Kurung Batik / Kebaya Batik</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_perempuan" value="Pakaian Rasmi / Blazer" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Pakaian Rasmi / Blazer</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_perempuan" value="Baju Korporat" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Korporat</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_perempuan" value="Pakaian Tradisional / Etnik" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Pakaian Tradisional / Etnik</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_perempuan" value="Smart Casual / Sopan" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Smart Casual / Sopan</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_perempuan" value="Lain-lain" onchange="toggleCustomPakaian('perempuan')" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Lain-lain (Nyatakan)</label>
+            </div>
+            <input type="text" id="modal-event-pakaian-perempuan-custom" placeholder="Nyatakan pakaian perempuan lain..." class="hidden mt-1.5 w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
+            <input type="text" id="modal-event-pakaian-perempuan-nota" placeholder="Nota tambahan (cth: Lengan Panjang / Pendek / Bebas)" class="mt-1.5 w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-[11px] focus:ring-2 focus:ring-amber-500 focus:outline-none">
+          </div>
         </div>
 
         <div>
@@ -681,6 +720,52 @@
 
     let selectedEventIds = new Set();
     let selectedRecordIds = new Set();
+    let isEventSelectMode = false;
+    let isRecordSelectMode = false;
+
+    function toggleEventSelectMode() {
+      isEventSelectMode = !isEventSelectMode;
+      const btn = document.getElementById('btn-toggle-select-events');
+      const wrapSelectAll = document.getElementById('wrap-select-all-events');
+
+      if (!isEventSelectMode) {
+        selectedEventIds.clear();
+        if (btn) {
+          btn.innerHTML = `<i class="fa-regular fa-square-check"></i> Pilih`;
+          btn.className = "w-full sm:w-auto bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-4 py-2.5 rounded-xl text-xs transition-all shadow-sm shrink-0 flex items-center justify-center gap-1.5";
+        }
+        if (wrapSelectAll) wrapSelectAll.classList.add('hidden');
+      } else {
+        if (btn) {
+          btn.innerHTML = `<i class="fa-solid fa-xmark"></i> Batal`;
+          btn.className = "w-full sm:w-auto bg-slate-800 hover:bg-slate-900 text-white border border-slate-800 font-bold px-4 py-2.5 rounded-xl text-xs transition-all shadow-sm shrink-0 flex items-center justify-center gap-1.5";
+        }
+        if (wrapSelectAll) wrapSelectAll.classList.remove('hidden');
+      }
+      renderEventsAdminList();
+    }
+
+    function toggleRecordSelectMode() {
+      isRecordSelectMode = !isRecordSelectMode;
+      const btn = document.getElementById('btn-toggle-select-records');
+      const thSelectAll = document.getElementById('th-select-all-records');
+
+      if (!isRecordSelectMode) {
+        selectedRecordIds.clear();
+        if (btn) {
+          btn.innerHTML = `<i class="fa-regular fa-square-check"></i> Pilih`;
+          btn.className = "bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-3 py-2 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-sm flex-1 sm:flex-none";
+        }
+        if (thSelectAll) thSelectAll.classList.add('hidden');
+      } else {
+        if (btn) {
+          btn.innerHTML = `<i class="fa-solid fa-xmark"></i> Batal`;
+          btn.className = "bg-slate-800 hover:bg-slate-900 text-white border border-slate-800 font-bold px-3 py-2 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-sm flex-1 sm:flex-none";
+        }
+        if (thSelectAll) thSelectAll.classList.remove('hidden');
+      }
+      renderAttendanceTable();
+    }
 
     function cleanPhoneNumber(phone) {
       if (!phone) return '-';
@@ -910,7 +995,17 @@
         const infoPakaian = document.getElementById('info-pakaian');
         if (evt.pakaian && evt.pakaian.trim() !== "") {
           infoPakaian.classList.remove('hidden');
-          infoPakaian.innerHTML = `<i class="fa-solid fa-shirt mr-1"></i> Pakaian: <b>${evt.pakaian}</b>`;
+          const mL = evt.pakaian.match(/Lelaki:\s*([^|]+)/i);
+          const mP = evt.pakaian.match(/Perempuan:\s*([^|]+)/i);
+          if (mL || mP) {
+            let pHtml = `<i class="fa-solid fa-shirt mr-1"></i> Pakaian:<div class="pl-5 mt-1 space-y-0.5">`;
+            if (mL) pHtml += `<div>• Lelaki: <b>${mL[1].trim()}</b></div>`;
+            if (mP) pHtml += `<div>• Perempuan: <b>${mP[1].trim()}</b></div>`;
+            pHtml += `</div>`;
+            infoPakaian.innerHTML = pHtml;
+          } else {
+            infoPakaian.innerHTML = `<i class="fa-solid fa-shirt mr-1"></i> Pakaian: <b>${evt.pakaian}</b>`;
+          }
         } else {
           infoPakaian.classList.add('hidden');
         }
@@ -1230,6 +1325,58 @@
       updateSelectedEventInfo();
     }
 
+    function toggleCustomPakaian(gender) {
+      const otherCb = document.querySelector(`input[name="pakaian_${gender}"][value="Lain-lain"]`);
+      const customInput = document.getElementById(`modal-event-pakaian-${gender}-custom`);
+      if (otherCb && otherCb.checked) {
+        customInput.classList.remove('hidden');
+      } else {
+        customInput.classList.add('hidden');
+        customInput.value = '';
+      }
+    }
+
+    function setPakaianDropdown(gender, val) {
+      const checkboxes = Array.from(document.querySelectorAll(`input[name="pakaian_${gender}"]`));
+      const customInput = document.getElementById(`modal-event-pakaian-${gender}-custom`);
+      const notaInput = document.getElementById(`modal-event-pakaian-${gender}-nota`);
+
+      checkboxes.forEach(cb => cb.checked = false);
+      customInput.value = '';
+      customInput.classList.add('hidden');
+      if (notaInput) notaInput.value = '';
+
+      if (!val) return;
+
+      let mainVal = val.trim();
+      let notaVal = '';
+      const notaMatch = mainVal.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+      if (notaMatch) {
+        mainVal = notaMatch[1].trim();
+        notaVal = notaMatch[2].trim();
+      }
+      if (notaInput) notaInput.value = notaVal;
+
+      const items = mainVal.split(',').map(s => s.trim()).filter(Boolean);
+      const customItems = [];
+
+      items.forEach(item => {
+        const matchCb = checkboxes.find(cb => cb.value !== 'Lain-lain' && cb.value.toLowerCase() === item.toLowerCase());
+        if (matchCb) {
+          matchCb.checked = true;
+        } else {
+          customItems.push(item);
+        }
+      });
+
+      if (customItems.length > 0) {
+        const otherCb = checkboxes.find(cb => cb.value === 'Lain-lain');
+        if (otherCb) otherCb.checked = true;
+        customInput.value = customItems.join(', ');
+        customInput.classList.remove('hidden');
+      }
+    }
+
     function openNewEventModal() {
       document.getElementById('modal-event-title').textContent = "Tambah Majlis Baharu";
       document.getElementById('modal-event-id').value = '';
@@ -1238,7 +1385,8 @@
       document.getElementById('modal-event-date').value = '';
       document.getElementById('modal-event-time').value = '';
       document.getElementById('modal-event-location').value = '';
-      document.getElementById('modal-event-pakaian').value = '';
+      setPakaianDropdown('lelaki', '');
+      setPakaianDropdown('perempuan', '');
       document.getElementById('modal-event-phone').value = '';
       document.getElementById('modal-event-url').value = '';
       document.getElementById('modal-event-has-gred').checked = false;
@@ -1258,7 +1406,19 @@
         document.getElementById('modal-event-date').value = formatTarikhClean(evt.date);
         document.getElementById('modal-event-time').value = evt.time || '';
         document.getElementById('modal-event-location').value = evt.location || '';
-        document.getElementById('modal-event-pakaian').value = evt.pakaian || '';
+        let pLelaki = '', pPerempuan = '';
+        if (evt.pakaian) {
+          const mL = evt.pakaian.match(/Lelaki:\s*([^|]+)/i);
+          const mP = evt.pakaian.match(/Perempuan:\s*([^|]+)/i);
+          if (mL || mP) {
+            pLelaki = mL ? mL[1].trim() : '';
+            pPerempuan = mP ? mP[1].trim() : '';
+          } else {
+            pLelaki = evt.pakaian.trim();
+          }
+        }
+        setPakaianDropdown('lelaki', pLelaki);
+        setPakaianDropdown('perempuan', pPerempuan);
         document.getElementById('modal-event-phone').value = cleanPhoneNumber(evt.adminPhone);
         document.getElementById('modal-event-url').value = evt.aturcaraUrl || '';
         document.getElementById('modal-event-has-gred').checked = !!evt.hasGred;
@@ -1282,7 +1442,30 @@
       const date = document.getElementById('modal-event-date').value.trim();
       const time = document.getElementById('modal-event-time').value.trim();
       const location = document.getElementById('modal-event-location').value.trim();
-      const pakaian = document.getElementById('modal-event-pakaian').value.trim();
+      const getSelectedPakaian = (gender) => {
+        const checked = Array.from(document.querySelectorAll(`input[name="pakaian_${gender}"]:checked`)).map(cb => cb.value);
+        const cust = document.getElementById(`modal-event-pakaian-${gender}-custom`).value.trim();
+        const nota = document.getElementById(`modal-event-pakaian-${gender}-nota`).value.trim();
+        const vals = [];
+        checked.forEach(v => {
+          if (v === 'Lain-lain') {
+            if (cust) vals.push(cust);
+          } else {
+            vals.push(v);
+          }
+        });
+        let res = vals.join(', ');
+        if (res && nota) res += ` (${nota})`;
+        return res;
+      };
+
+      const pL = getSelectedPakaian('lelaki');
+      const pP = getSelectedPakaian('perempuan');
+
+      const listPakaian = [];
+      if (pL) listPakaian.push(`Lelaki: ${pL}`);
+      if (pP) listPakaian.push(`Perempuan: ${pP}`);
+      const pakaian = listPakaian.join(' | ');
       
       let rawPhone = document.getElementById('modal-event-phone').value.trim();
       rawPhone = rawPhone.replace(/[^0-9]/g, '');
@@ -1457,7 +1640,7 @@
       }
 
       if (deleteBtn && countSpan) {
-        if (selectedEventIds.size > 0) {
+        if (isEventSelectMode && selectedEventIds.size > 0) {
           countSpan.textContent = selectedEventIds.size;
           deleteBtn.classList.remove('hidden');
         } else {
@@ -1471,6 +1654,14 @@
       if (confirm(`Adakah anda pasti untuk memadam ${selectedEventIds.size} majlis yang dipilih?`)) {
         events = events.filter(e => !selectedEventIds.has(e.id));
         selectedEventIds.clear();
+        isEventSelectMode = false;
+        const btn = document.getElementById('btn-toggle-select-events');
+        const wrapSelectAll = document.getElementById('wrap-select-all-events');
+        if (btn) {
+          btn.innerHTML = `<i class="fa-regular fa-square-check"></i> Pilih`;
+          btn.className = "w-full sm:w-auto bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-4 py-2.5 rounded-xl text-xs transition-all shadow-sm shrink-0 flex items-center justify-center gap-1.5";
+        }
+        if (wrapSelectAll) wrapSelectAll.classList.add('hidden');
         saveData();
         renderEventsAdminList();
         populatePublicEventsDropdown();
@@ -1502,7 +1693,7 @@
       }
 
       filteredEvents.forEach((evt) => {
-        const isChecked = selectedEventIds.has(evt.id);
+        const isChecked = isEventSelectMode && selectedEventIds.has(evt.id);
         const item = document.createElement('div');
         item.className = `bg-white p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border ${isChecked ? 'border-rose-400 bg-rose-50/30' : 'border-slate-300'} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm transition-colors`;
         
@@ -1512,9 +1703,13 @@
         const allowWakil  = evt.allowWakil  !== undefined ? evt.allowWakil  : true;
         const pakaianText = evt.pakaian && evt.pakaian.trim() !== "" ? ` | 👔 ${evt.pakaian}` : '';
 
+        const checkboxHtml = isEventSelectMode
+          ? `<input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleEventSelection('${evt.id}', this.checked)" class="mt-1 w-4 h-4 text-rose-600 rounded focus:ring-rose-500 cursor-pointer shrink-0" title="Pilih Majlis Ini">`
+          : '';
+
         item.innerHTML = `
           <div class="flex items-start gap-3">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleEventSelection('${evt.id}', this.checked)" class="mt-1 w-4 h-4 text-rose-600 rounded focus:ring-rose-500 cursor-pointer shrink-0" title="Pilih Majlis Ini">
+            ${checkboxHtml}
             <div>
               <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <span class="font-black text-slate-900 text-xs sm:text-sm">${evt.name}</span>
@@ -1612,7 +1807,7 @@
       }
 
       if (deleteBtn && countSpan) {
-        if (selectedRecordIds.size > 0) {
+        if (isRecordSelectMode && selectedRecordIds.size > 0) {
           countSpan.textContent = selectedRecordIds.size;
           deleteBtn.classList.remove('hidden');
         } else {
@@ -1626,6 +1821,14 @@
       if (confirm(`Adakah anda pasti untuk memadam ${selectedRecordIds.size} rekod kehadiran tetamu yang dipilih?`)) {
         attendanceRecords = attendanceRecords.filter(r => !selectedRecordIds.has(String(r.id)));
         selectedRecordIds.clear();
+        isRecordSelectMode = false;
+        const btn = document.getElementById('btn-toggle-select-records');
+        const thSelectAll = document.getElementById('th-select-all-records');
+        if (btn) {
+          btn.innerHTML = `<i class="fa-regular fa-square-check"></i> Pilih`;
+          btn.className = "bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-3 py-2 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-sm flex-1 sm:flex-none";
+        }
+        if (thSelectAll) thSelectAll.classList.add('hidden');
         saveData();
         renderAttendanceTable();
       }
@@ -1641,22 +1844,27 @@
       document.getElementById('stat-absent').textContent = filtered.filter(r => r.status === 'Tidak Hadir').length;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="12" class="p-6 text-center text-slate-400">Tiada rekod kehadiran dijumpai.</td></tr>`;
+        const colSpanCount = isRecordSelectMode ? 12 : 11;
+        tbody.innerHTML = `<tr><td colspan="${colSpanCount}" class="p-6 text-center text-slate-400">Tiada rekod kehadiran dijumpai.</td></tr>`;
         updateRecordBulkUI();
         return;
       }
 
       filtered.forEach(r => {
         const strId = String(r.id);
-        const isChecked = selectedRecordIds.has(strId);
+        const isChecked = isRecordSelectMode && selectedRecordIds.has(strId);
         const tr = document.createElement('tr');
         tr.className = `${isChecked ? 'bg-rose-50/70 hover:bg-rose-50' : 'hover:bg-slate-50'} border-b border-slate-200 transition-colors`;
         const displayPhone = cleanPhoneNumber(r.phone);
 
+        const checkboxTd = isRecordSelectMode
+          ? `<td class="p-3 text-center">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRecordSelection('${strId}', this.checked)" class="w-4 h-4 text-rose-600 rounded focus:ring-rose-500 cursor-pointer" title="Pilih Rekod Ini">
+            </td>`
+          : '';
+
         tr.innerHTML = `
-          <td class="p-3 text-center">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRecordSelection('${strId}', this.checked)" class="w-4 h-4 text-rose-600 rounded focus:ring-rose-500 cursor-pointer" title="Pilih Rekod Ini">
-          </td>
+          ${checkboxTd}
           <td class="p-3 text-slate-500 whitespace-nowrap">${r.time}</td>
           <td class="p-3 font-semibold text-slate-900">${r.eventName}</td>
           <td class="p-3 font-bold text-slate-900">${r.nama}</td>
