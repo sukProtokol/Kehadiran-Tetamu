@@ -908,6 +908,32 @@
       renderEventsAdminList();
       renderAttendanceTable();
       loadDataFromCloud();
+
+      // Auto-sync dari Cloud setiap 30 saat supaya semua peranti sentiasa terkini
+      setInterval(() => {
+        if (!document.hidden) {
+          loadDataFromCloud();
+        }
+      }, 30000);
+
+      // Semak status tutup automatik (closeAt) setiap 15 saat pada peranti yang sedang membuka borang
+      setInterval(() => {
+        if (!document.hidden) {
+          const publicView = document.getElementById('public-view');
+          if (publicView && !publicView.classList.contains('hidden')) {
+            populatePublicEventsDropdown();
+          } else {
+            renderEventsAdminList();
+          }
+        }
+      }, 15000);
+
+      // Sync semula serta-merta apabila pengguna kembali ke tab ini
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          loadDataFromCloud();
+        }
+      });
     });
 
     function toggleView() {
