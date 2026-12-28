@@ -814,9 +814,15 @@
       if (!phone) return '-';
       let str = String(phone).trim();
       if (str.startsWith("'")) {
-        str = str.substring(1);
+        str = str.substring(1).trim();
       }
-      return str;
+      const digits = str.replace(/[^0-9]/g, '');
+      if (digits.startsWith('1')) {
+        return '0' + digits;
+      } else if (digits.startsWith('60')) {
+        return '0' + digits.substring(2);
+      }
+      return digits || str;
     }
 
     function updateSyncStatus(msg, state = "normal") {
@@ -1395,23 +1401,38 @@
       attendanceRecords.unshift(newRecord);
       appendRecordToCloud(newRecord);
 
-      const gredText = (selectedEvent.hasGred && gred !== '-') ? `\n*Gred Jawatan:* ${gred}` : '';
-      const sesiWhatsappText = selectedEvent.hasSesi ? `\n*Sesi Kehadiran:* ${sesiText}` : '';
-      const pakaianWhatsappText = (selectedEvent.pakaian && selectedEvent.pakaian.trim() !== "") ? `\n*Pakaian:* ${selectedEvent.pakaian}` : '';
+      const gredText = (selectedEvent.hasGred && gred !== '-') ? `\n• *Gred:* ${gred}` : '';
+      const sesiWhatsappText = selectedEvent.hasSesi ? `\n• *Sesi:* ${sesiText}` : '';
+      let pakaianWhatsappText = '';
+      if (selectedEvent.pakaian && selectedEvent.pakaian.trim() !== "") {
+        const mL = selectedEvent.pakaian.match(/Lelaki:\s*([^|]+)/i);
+        const mP = selectedEvent.pakaian.match(/Perempuan:\s*([^|]+)/i);
+        if (mL || mP) {
+          pakaianWhatsappText = `\n• *Pakaian:*`;
+          if (mL) pakaianWhatsappText += `\n   - Lelaki: ${mL[1].trim()}`;
+          if (mP) pakaianWhatsappText += `\n   - Perempuan: ${mP[1].trim()}`;
+        } else {
+          pakaianWhatsappText = `\n• *Pakaian:* ${selectedEvent.pakaian}`;
+        }
+      }
+      const tambahanWaText = (namaTambahanSummary && namaTambahanSummary !== '-') ? `\n• *Pasangan/Wakil:* ${namaTambahanSummary}` : '';
       const hariTarikhText = selectedEvent.day ? `${selectedEvent.day}, ${formatTarikhClean(selectedEvent.date)}` : formatTarikhClean(selectedEvent.date);
 
       const waMsg = `📢 *PENGESAHAN KEHADIRAN MAJLIS*\n` +
-                    `-----------------------------------\n` +
-                    `*Majlis:* ${selectedEvent.name}\n` +
-                    `*Tarikh/Masa:* ${hariTarikhText} (${selectedEvent.time || '-'})\n` +
-                    `*Tempat:* ${selectedEvent.location || '-'}${pakaianWhatsappText}\n\n` +
-                    `*Nama Tetamu Jemputan:* ${namaPenuh}${gredText}${sesiWhatsappText}\n` +
-                    `*No. Telefon:* ${displayPhone}\n` +
-                    `*Agensi:* ${agensi}\n` +
-                    `*Status Keseluruhan:* ${statusOverall}\n` +
-                    `*Bentuk Kehadiran:* ${kategoriSummary}\n` +
-                    `*Maklumat Pasangan/Wakil:* ${namaTambahanSummary}\n` +
-                    `*Waktu Rekod:* ${time}`;
+                    `━━━━━━━━━━━━━━━━━━\n\n` +
+                    `📋 *MAKLUMAT MAJLIS*\n` +
+                    `• *Majlis:* ${selectedEvent.name}\n` +
+                    `• *Tarikh:* ${hariTarikhText}\n` +
+                    `• *Masa:* ${selectedEvent.time || '-'}\n` +
+                    `• *Tempat:* ${selectedEvent.location || '-'}${pakaianWhatsappText}\n\n` +
+                    `👤 *MAKLUMAT TETAMU*\n` +
+                    `• *Nama:* ${namaPenuh}${gredText}\n` +
+                    `• *Agensi:* ${agensi}\n` +
+                    `• *No. Telefon:* ${displayPhone}\n\n` +
+                    `✅ *STATUS KEHADIRAN*\n` +
+                    `• *Status:* ${statusOverall}${sesiWhatsappText}\n` +
+                    `• *Jenis Kehadiran:* ${kategoriSummary}${tambahanWaText}\n\n` +
+                    `🕒 _Direkod pada: ${time}_`;
 
       const formattedAdminPhone = selectedEvent.adminPhone.replace(/[^0-9]/g, '');
       const waUrl = `https://wa.me/${formattedAdminPhone}?text=${encodeURIComponent(waMsg)}`;
