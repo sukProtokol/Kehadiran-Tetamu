@@ -884,18 +884,22 @@
       }
     }
 
+    let isSyncing = false;
     function loadDataFromCloud() {
       if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "MASUKKAN_URL_GOOGLE_APPS_SCRIPT_ANDA_DI_SINI") {
         updateSyncStatus("Offline (Local)", "normal");
         return;
       }
+      if (isSyncing) return;
+      isSyncing = true;
 
       updateSyncStatus("Menyemak Data...", "syncing");
-      fetch(GOOGLE_SCRIPT_URL)
+      const urlWithBust = GOOGLE_SCRIPT_URL + (GOOGLE_SCRIPT_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
+      fetch(urlWithBust, { cache: 'no-store' })
         .then(res => res.json())
         .then(data => {
           if (data) {
-            if (data.events && data.events.length > 0) {
+            if (Array.isArray(data.events)) {
               events = data.events.map(cloudEvt => {
                 const localEvt = events.find(l => l.id === cloudEvt.id);
                 if (localEvt) {
@@ -911,7 +915,7 @@
                 return cloudEvt;
               });
             }
-            if (data.records) attendanceRecords = data.records;
+            if (Array.isArray(data.records)) attendanceRecords = data.records;
             
             localStorage.setItem('kedah_events_data', JSON.stringify(events));
             localStorage.setItem('kedah_attendance_data', JSON.stringify(attendanceRecords));
@@ -924,6 +928,9 @@
         })
         .catch(() => {
           updateSyncStatus("Synced Local", "normal");
+        })
+        .finally(() => {
+          isSyncing = false;
         });
     }
 
@@ -945,14 +952,14 @@
       renderAttendanceTable();
       loadDataFromCloud();
 
-      // Auto-sync dari Cloud setiap 30 saat supaya semua peranti sentiasa terkini
+      // Auto-sync dari Cloud setiap 5 saat supaya semua peranti sentiasa terkini
       setInterval(() => {
         if (!document.hidden) {
           loadDataFromCloud();
         }
-      }, 30000);
+      }, 5000);
 
-      // Semak status tutup automatik (closeAt) setiap 15 saat pada peranti yang sedang membuka borang
+      // Semak status tutup automatik (closeAt) setiap 5 saat pada peranti yang sedang membuka borang
       setInterval(() => {
         if (!document.hidden) {
           const publicView = document.getElementById('public-view');
@@ -962,7 +969,7 @@
             renderEventsAdminList();
           }
         }
-      }, 15000);
+      }, 5000);
 
       // Sync semula serta-merta apabila pengguna kembali ke tab ini
       document.addEventListener('visibilitychange', () => {
