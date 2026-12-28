@@ -89,6 +89,7 @@
             <div id="info-tarikh-masa" class="font-medium text-slate-700"><i class="fa-regular fa-calendar-check mr-1"></i> <span>-</span></div>
             <div id="info-tempat" class="font-medium text-slate-700"><i class="fa-solid fa-location-dot mr-1"></i> <span>-</span></div>
             <div id="info-pakaian" class="hidden font-medium text-slate-700"><i class="fa-solid fa-shirt mr-1"></i> <span>-</span></div>
+            <div id="info-tarikh-tutup" class="hidden font-medium text-rose-700"><i class="fa-regular fa-clock mr-1"></i> <span>-</span></div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
@@ -145,30 +146,27 @@
               <select id="select-gred" class="w-full px-3.5 sm:px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none text-xs sm:text-sm font-medium">
                 <option value="Tidak Berkenaan">-- Sila Pilih Gred Jawatan --</option>
                 <optgroup label="Pengurusan Tertinggi / JUSA / Turus">
-                  <option value="Turus 1">Turus 1</option>
-                  <option value="Turus 2">Turus 2</option>
-                  <option value="Turus 3">Turus 3</option>
-                  <option value="JUSA A">JUSA A</option>
-                  <option value="JUSA B">JUSA B</option>
-                  <option value="JUSA C">JUSA C</option>
+                  <option value="Turus 1 / 2 / 3">Turus 1 / 2 / 3</option>
+                  <option value="JUSA A / VK5">JUSA A / VK5</option>
+                  <option value="JUSA B / VK6">JUSA B / VK6</option>
+                  <option value="JUSA C / VK7">JUSA C / VK7</option>
                 </optgroup>
                 <optgroup label="Pengurusan & Profesional (P&P)">
-                  <option value="Gred 14">Gred 14</option>
-                  <option value="Gred 13">Gred 13</option>
-                  <option value="Gred 12">Gred 12</option>
-                  <option value="Gred 11">Gred 11</option>
-                  <option value="Gred 10">Gred 10</option>
-                  <option value="Gred 9">Gred 9</option>
+                  <option value="Gred 56">Gred 56 (SSM)</option>
+                  <option value="Gred 54">Gred 54 / Gred 14 (SSPA)</option>
+                  <option value="Gred 52">Gred 52 / Gred 13 (SSPA)</option>
+                  <option value="Gred 48">Gred 48 / Gred 12 (SSPA)</option>
+                  <option value="Gred 44">Gred 44 / Gred 10 (SSPA)</option>
+                  <option value="Gred 41">Gred 41 / Gred 9 (SSPA)</option>
                 </optgroup>
                 <optgroup label="Kumpulan Pelaksana">
-                  <option value="Gred 8">Gred 8</option>
-                  <option value="Gred 7">Gred 7</option>
-                  <option value="Gred 6">Gred 6</option>
-                  <option value="Gred 5">Gred 5</option>
-                  <option value="Gred 4">Gred 4</option>
-                  <option value="Gred 3">Gred 3</option>
-                  <option value="Gred 2">Gred 2</option>
-                  <option value="Gred 1">Gred 1</option>
+                  <option value="Gred 38 / 40">Gred 38 / 40 / Gred 7 (SSPA)</option>
+                  <option value="Gred 36">Gred 36 / Gred 6 (SSPA)</option>
+                  <option value="Gred 32 / 34">Gred 32 / 34 / Gred 6 (SSPA)</option>
+                  <option value="Gred 29">Gred 29 / Gred 5 (SSPA)</option>
+                  <option value="Gred 22 / 26 / 28">Gred 22 / 26 / 28</option>
+                  <option value="Gred 19">Gred 19 / Gred 1 (SSPA)</option>
+                  <option value="Gred 11 / 14">Gred 11 / 14</option>
                 </optgroup>
                 <optgroup label="Sektor Swasta / Lain-lain">
                   <option value="Pengurusan Kanan Swasta">Pengurusan Kanan Swasta</option>
@@ -378,7 +376,7 @@
           </div>
 
           <button type="submit" id="btn-submit-public" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-3.5 sm:py-4 rounded-xl shadow-lg transition-all text-sm sm:text-base tracking-wide uppercase mt-4 flex items-center justify-center gap-2">
-            <i class="fa-brands fa-whatsapp text-lg sm:text-xl"></i> Rekod & Hantar Kehadiran di Whatsapp
+            <i class="fa-brands fa-whatsapp text-lg sm:text-xl"></i> Rekod & Hantar Kehadiran (WhatsApp)
           </button>
         </form>
 
@@ -571,11 +569,12 @@
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Lelaki (Boleh pilih lebih dari satu)</label>
             <div id="pakaian-lelaki-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Baju Melayu" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Melayu</label>
               <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Baju Melayu Lengkap Bersamping" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Melayu Lengkap Bersamping</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Baju Kebangsaan" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Kebangsaan</label>
               <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Baju Batik" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Batik</label>
-              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Lounge Suit" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Lounge Suit</label>
-              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Baju Korporat" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Korporat</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Lounge Suit / Kot & Tali Leher" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Lounge Suit / Kot & Tali Leher</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Baju Korporat / Kemeja Pejabat" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Korporat / Kemeja Pejabat</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Pakaian Istiadat / No. 1 Dress" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Pakaian Istiadat / No. 1 Dress</label>
               <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Smart Casual" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Smart Casual</label>
               <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_lelaki" value="Lain-lain" onchange="toggleCustomPakaian('lelaki')" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Lain-lain (Nyatakan)</label>
             </div>
@@ -603,6 +602,17 @@
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nombor WhatsApp Urusetia <span class="text-red-500">*</span></label>
           <input type="text" id="modal-event-phone" required placeholder="Contoh: 0123456789" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
+        </div>
+
+        <div class="p-3 bg-white rounded-xl border border-slate-300 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-bold text-slate-800">
+              <i class="fa-regular fa-clock text-rose-600 mr-1"></i> Tarikh & Masa Tutup Borang Automatik (Pilihan)
+            </label>
+            <button type="button" onclick="document.getElementById('modal-event-close-at').value=''" class="text-[10px] font-bold text-slate-500 hover:text-rose-600 underline">Kosongkan</button>
+          </div>
+          <p class="text-[11px] text-slate-500">Borang akan ditutup secara automatik apabila melepasi tarikh & masa ini. Biarkan kosong jika ingin urus secara manual sahaja.</p>
+          <input type="datetime-local" id="modal-event-close-at" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none font-medium">
         </div>
 
         <!-- RUANGAN PAUTAN ATUR CARA MAJLIS -->
@@ -855,6 +865,7 @@
                 if (localEvt) {
                   if (localEvt.aturcaraUrl && !cloudEvt.aturcaraUrl) cloudEvt.aturcaraUrl = localEvt.aturcaraUrl;
                   if (localEvt.pakaian && !cloudEvt.pakaian) cloudEvt.pakaian = localEvt.pakaian;
+                  if (localEvt.closeAt && !cloudEvt.closeAt) cloudEvt.closeAt = localEvt.closeAt;
                   if (cloudEvt.allowBerdua === undefined) cloudEvt.allowBerdua = localEvt.allowBerdua !== undefined ? localEvt.allowBerdua : true;
                   if (cloudEvt.allowWakil === undefined) cloudEvt.allowWakil = localEvt.allowWakil !== undefined ? localEvt.allowWakil : true;
                 } else {
@@ -953,7 +964,7 @@
       const activeFormCard = document.getElementById('active-form-card');
 
       select.innerHTML = '';
-      const openEvents = events.filter(e => e.isOpen);
+      const openEvents = events.filter(e => isEventCurrentlyOpen(e));
 
       if (openEvents.length === 0) {
         inactiveCard.classList.remove('hidden');
@@ -972,6 +983,30 @@
       }
     }
 
+    function isEventCurrentlyOpen(evt) {
+      if (!evt || !evt.isOpen) return false;
+      if (evt.closeAt && String(evt.closeAt).trim() !== "") {
+        const closeTime = new Date(evt.closeAt).getTime();
+        if (!isNaN(closeTime) && Date.now() >= closeTime) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function isEventExpired(evt) {
+      if (!evt || !evt.closeAt || String(evt.closeAt).trim() === "") return false;
+      const closeTime = new Date(evt.closeAt).getTime();
+      return !isNaN(closeTime) && Date.now() >= closeTime;
+    }
+
+    function formatCloseAt(closeAtStr) {
+      if (!closeAtStr) return '';
+      const d = new Date(closeAtStr);
+      if (isNaN(d.getTime())) return closeAtStr;
+      return d.toLocaleString('ms-MY', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+    }
+
     function formatTarikhClean(dateStr) {
       if (!dateStr) return '-';
       if (typeof dateStr === 'string' && (dateStr.includes('T') || dateStr.includes('Z') || dateStr.includes('00:00:00'))) {
@@ -987,7 +1022,7 @@
       const select = document.getElementById('select-event');
       const eventId = select.value;
 
-      const evt = events.find(e => e.id === eventId && e.isOpen);
+      const evt = events.find(e => e.id === eventId && isEventCurrentlyOpen(e));
       if (evt) {
         const tarikhKemas = formatTarikhClean(evt.date);
         const hariText = evt.day ? `${evt.day}, ` : '';
@@ -1011,6 +1046,16 @@
           }
         } else {
           infoPakaian.classList.add('hidden');
+        }
+
+        const infoTarikhTutup = document.getElementById('info-tarikh-tutup');
+        if (infoTarikhTutup) {
+          if (evt.closeAt && String(evt.closeAt).trim() !== "") {
+            infoTarikhTutup.classList.remove('hidden');
+            infoTarikhTutup.innerHTML = `<i class="fa-regular fa-clock mr-1"></i> Tarikh Tutup Pendaftaran: <b>${formatCloseAt(evt.closeAt)}</b>`;
+          } else {
+            infoTarikhTutup.classList.add('hidden');
+          }
         }
 
         const containerBtnAturcara = document.getElementById('container-btn-aturcara');
@@ -1178,7 +1223,7 @@
       const eventId = document.getElementById('select-event').value;
       const selectedEvent = events.find(evt => evt.id === eventId);
       
-      if (!selectedEvent || !selectedEvent.isOpen) {
+      if (!selectedEvent || !isEventCurrentlyOpen(selectedEvent)) {
         alert("Maaf, borang pendaftaran bagi majlis ini telah ditutup.");
         populatePublicEventsDropdown();
         return;
@@ -1392,6 +1437,7 @@
       setPakaianDropdown('perempuan', '');
       document.getElementById('modal-event-phone').value = '';
       document.getElementById('modal-event-url').value = '';
+      document.getElementById('modal-event-close-at').value = '';
       document.getElementById('modal-event-has-gred').checked = false;
       document.getElementById('modal-event-has-sesi').checked = false;
       document.getElementById('modal-event-allow-berdua').checked = true;
@@ -1406,7 +1452,7 @@
         document.getElementById('modal-event-id').value = evt.id;
         document.getElementById('modal-event-name').value = evt.name;
         document.getElementById('modal-event-day').value = evt.day || '';
-        document.getElementById('modal-event-date').value = formatTarikhClean(evt.date);
+        document.getElementById('modal-event-date').value = evt.date && evt.date !== '-' ? formatTarikhClean(evt.date) : '';
         document.getElementById('modal-event-time').value = evt.time || '';
         document.getElementById('modal-event-location').value = evt.location || '';
         let pLelaki = '', pPerempuan = '';
@@ -1424,6 +1470,7 @@
         setPakaianDropdown('perempuan', pPerempuan);
         document.getElementById('modal-event-phone').value = cleanPhoneNumber(evt.adminPhone);
         document.getElementById('modal-event-url').value = evt.aturcaraUrl || '';
+        document.getElementById('modal-event-close-at').value = evt.closeAt || '';
         document.getElementById('modal-event-has-gred').checked = !!evt.hasGred;
         document.getElementById('modal-event-has-sesi').checked = !!evt.hasSesi;
         document.getElementById('modal-event-allow-berdua').checked = evt.allowBerdua !== undefined ? !!evt.allowBerdua : true;
@@ -1459,6 +1506,7 @@
         });
         let res = vals.join(', ');
         if (res && nota) res += ` (${nota})`;
+        else if (!res && nota) res = nota;
         return res;
       };
 
@@ -1476,6 +1524,7 @@
       const phone = "'" + rawPhone;
 
       const inputUrl = document.getElementById('modal-event-url').value.trim();
+      const closeAt = document.getElementById('modal-event-close-at').value.trim();
       const hasGred = document.getElementById('modal-event-has-gred').checked;
       const hasSesi = document.getElementById('modal-event-has-sesi').checked;
       const allowBerdua = document.getElementById('modal-event-allow-berdua').checked;
@@ -1484,18 +1533,19 @@
       if (id) {
         const evt = events.find(e => e.id === id);
         if (evt) {
-          evt.name = name;
+          evt.name = name || evt.name;
           evt.day = day;
           evt.date = date;
           evt.time = time;
           evt.location = location;
           evt.pakaian = pakaian;
-          evt.adminPhone = phone;
+          evt.adminPhone = rawPhone ? phone : evt.adminPhone;
           evt.hasGred = hasGred;
           evt.hasSesi = hasSesi;
           evt.allowBerdua = allowBerdua;
           evt.allowWakil = allowWakil;
           evt.aturcaraUrl = inputUrl;
+          evt.closeAt = closeAt;
         }
       } else {
         events.push({
@@ -1512,6 +1562,7 @@
           allowBerdua,
           allowWakil,
           aturcaraUrl: inputUrl,
+          closeAt: closeAt,
           isOpen: true
         });
       }
@@ -1568,7 +1619,15 @@
     function toggleEventStatus(id) {
       const evt = events.find(e => e.id === id);
       if (evt) {
-        evt.isOpen = !evt.isOpen;
+        const currentlyOpen = isEventCurrentlyOpen(evt);
+        if (currentlyOpen) {
+          evt.isOpen = false;
+        } else {
+          evt.isOpen = true;
+          if (isEventExpired(evt)) {
+            evt.closeAt = '';
+          }
+        }
         saveData();
         renderEventsAdminList();
         populatePublicEventsDropdown();
@@ -1716,8 +1775,8 @@
             <div>
               <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <span class="font-black text-slate-900 text-xs sm:text-sm">${evt.name}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${evt.isOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-                  ${evt.isOpen ? 'BUKA' : 'TUTUP'}
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isEventCurrentlyOpen(evt) ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                  ${isEventCurrentlyOpen(evt) ? 'BUKA' : (isEventExpired(evt) ? 'TUTUP (AUTO)' : 'TUTUP')}
                 </span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${evt.hasGred ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600'}">
                   ${evt.hasGred ? 'Gred: YA' : 'Gred: TIDAK'}
@@ -1740,6 +1799,7 @@
               </div>
               <div class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                 WhatsApp Urusetia: <span class="font-bold text-slate-700">${displayAdminPhone}</span>
+                ${evt.closeAt ? ` | <span class="font-bold ${isEventExpired(evt) ? 'text-rose-600' : 'text-amber-700'}"><i class="fa-regular fa-clock mr-0.5"></i> Tutup Auto: ${formatCloseAt(evt.closeAt)}</span>` : ''}
               </div>
             </div>
           </div>
@@ -1747,8 +1807,8 @@
             <button onclick="openEditEventModal('${evt.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800">
               <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
             </button>
-            <button onclick="toggleEventStatus('${evt.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${evt.isOpen ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'}">
-              ${evt.isOpen ? 'Tutup Borang' : 'Buka Borang'}
+            <button onclick="toggleEventStatus('${evt.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${isEventCurrentlyOpen(evt) ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'}">
+              ${isEventCurrentlyOpen(evt) ? 'Tutup Borang' : 'Buka Borang'}
             </button>
             <button onclick="deleteEvent('${evt.id}')" class="text-rose-600 hover:text-rose-800 p-2 text-xs" title="Padam Majlis">
               <i class="fa-solid fa-trash"></i>
