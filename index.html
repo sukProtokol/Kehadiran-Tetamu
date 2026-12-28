@@ -1937,7 +1937,14 @@
       filteredEvents.forEach((evt) => {
         const isChecked = isEventSelectMode && selectedEventIds.has(evt.id);
         const item = document.createElement('div');
-        item.className = `bg-white p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border ${isChecked ? 'border-rose-400 bg-rose-50/30' : 'border-slate-300'} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm transition-colors`;
+        item.className = `bg-white p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border ${isChecked ? 'border-rose-400 bg-rose-50/30' : 'border-slate-300'} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm transition-colors ${isEventSelectMode ? 'cursor-pointer hover:bg-slate-50' : ''}`;
+        if (isEventSelectMode) {
+          item.onclick = (e) => {
+            if (e.target.closest('button') || e.target.type === 'checkbox') return;
+            toggleEventSelection(evt.id, !selectedEventIds.has(evt.id));
+            renderEventsAdminList();
+          };
+        }
         
         const hariTarikhText = evt.day ? `${evt.day}, ${formatTarikhClean(evt.date)}` : formatTarikhClean(evt.date);
         const displayAdminPhone = cleanAdminPhone(evt.adminPhone);
@@ -2097,7 +2104,13 @@
         const strId = String(r.id);
         const isChecked = isRecordSelectMode && selectedRecordIds.has(strId);
         const tr = document.createElement('tr');
-        tr.className = `${isChecked ? 'bg-rose-50/70 hover:bg-rose-50' : 'hover:bg-slate-50'} border-b border-slate-200 transition-colors`;
+        tr.className = `${isChecked ? 'bg-rose-50/70 hover:bg-rose-50' : 'hover:bg-slate-50'} border-b border-slate-200 transition-colors ${isRecordSelectMode ? 'cursor-pointer' : ''}`;
+        if (isRecordSelectMode) {
+          tr.onclick = (e) => {
+            if (e.target.closest('button') || e.target.type === 'checkbox') return;
+            toggleRecordSelection(strId, !selectedRecordIds.has(strId));
+          };
+        }
         const displayPhone = cleanPhoneNumber(r.phone);
 
         const checkboxTd = isRecordSelectMode
