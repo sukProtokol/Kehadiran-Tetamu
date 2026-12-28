@@ -565,6 +565,35 @@
             <i class="fa-solid fa-shirt text-amber-600 mr-1"></i> Pakaian / Kod Etika Pakaian (Pilihan)
           </label>
 
+          <div class="flex flex-wrap items-center gap-3 pb-1 border-b border-slate-100 text-[11px] font-bold text-slate-700">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="pakaian_mode" value="asing" checked onchange="togglePakaianMode()" class="w-3.5 h-3.5 text-amber-600 focus:ring-amber-500">
+              <span>Asing (Lelaki &amp; Perempuan)</span>
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="pakaian_mode" value="umum" onchange="togglePakaianMode()" class="w-3.5 h-3.5 text-amber-600 focus:ring-amber-500">
+              <span>Semua / Umum (Tak Asing)</span>
+            </label>
+          </div>
+
+          <!-- Umum / Semua (Tak Asing) -->
+          <div id="pakaian-umum-section" class="hidden">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Pakaian Untuk Semua (Boleh pilih lebih dari satu)</label>
+            <div id="pakaian-umum-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_umum" value="Baju Kebangsaan / Baju Kurung" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Kebangsaan / Baju Kurung</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_umum" value="Baju Batik" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Batik</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_umum" value="Pakaian Rasmi / Pejabat" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Pakaian Rasmi / Pejabat</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_umum" value="Baju Korporat" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Baju Korporat</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_umum" value="Pakaian Istiadat" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Pakaian Istiadat</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_umum" value="Smart Casual / Sopan" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Smart Casual / Sopan</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_umum" value="Bebas & Kemas" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Bebas &amp; Kemas</label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-amber-700"><input type="checkbox" name="pakaian_umum" value="Lain-lain" onchange="toggleCustomPakaian('umum')" class="w-3.5 h-3.5 text-amber-600 rounded focus:ring-amber-500"> Lain-lain (Nyatakan)</label>
+            </div>
+            <input type="text" id="modal-event-pakaian-umum-custom" placeholder="Nyatakan pakaian lain..." class="hidden mt-1.5 w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
+            <input type="text" id="modal-event-pakaian-umum-nota" placeholder="Nota tambahan (cth: Lengan Panjang / Pendek / Bebas)" class="mt-1.5 w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-[11px] focus:ring-2 focus:ring-amber-500 focus:outline-none">
+          </div>
+
+          <div id="pakaian-asing-section" class="space-y-2.5">
           <!-- Lelaki -->
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Lelaki (Boleh pilih lebih dari satu)</label>
@@ -596,6 +625,7 @@
             </div>
             <input type="text" id="modal-event-pakaian-perempuan-custom" placeholder="Nyatakan pakaian perempuan lain..." class="hidden mt-1.5 w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
             <input type="text" id="modal-event-pakaian-perempuan-nota" placeholder="Nota tambahan (cth: Lengan Panjang / Pendek / Bebas)" class="mt-1.5 w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-[11px] focus:ring-2 focus:ring-amber-500 focus:outline-none">
+          </div>
           </div>
         </div>
 
@@ -1213,7 +1243,12 @@
     function toggleGeneralStatus() {
       const statusRadio = document.querySelector('input[name="status"]:checked');
       const secKategori = document.getElementById('section-kategori');
-      if (statusRadio && statusRadio.value === 'Hadir') {
+      const select = document.getElementById('select-event');
+      const evt = select ? events.find(e => e.id === select.value) : null;
+      const allowBerdua = evt ? (evt.allowBerdua !== undefined ? evt.allowBerdua : true) : true;
+      const allowWakil = evt ? (evt.allowWakil !== undefined ? evt.allowWakil : true) : true;
+
+      if (statusRadio && statusRadio.value === 'Hadir' && (allowBerdua || allowWakil)) {
         secKategori.classList.remove('hidden');
       } else {
         secKategori.classList.add('hidden');
@@ -1399,6 +1434,20 @@
       updateSelectedEventInfo();
     }
 
+    function togglePakaianMode() {
+      const modeRadio = document.querySelector('input[name="pakaian_mode"]:checked');
+      const mode = modeRadio ? modeRadio.value : 'asing';
+      const asingSec = document.getElementById('pakaian-asing-section');
+      const umumSec = document.getElementById('pakaian-umum-section');
+      if (mode === 'umum') {
+        if (asingSec) asingSec.classList.add('hidden');
+        if (umumSec) umumSec.classList.remove('hidden');
+      } else {
+        if (asingSec) asingSec.classList.remove('hidden');
+        if (umumSec) umumSec.classList.add('hidden');
+      }
+    }
+
     function toggleCustomPakaian(gender) {
       const otherCb = document.querySelector(`input[name="pakaian_${gender}"][value="Lain-lain"]`);
       const customInput = document.getElementById(`modal-event-pakaian-${gender}-custom`);
@@ -1459,6 +1508,10 @@
       document.getElementById('modal-event-date').value = '';
       document.getElementById('modal-event-time').value = '';
       document.getElementById('modal-event-location').value = '';
+      const radioAsing = document.querySelector('input[name="pakaian_mode"][value="asing"]');
+      if (radioAsing) radioAsing.checked = true;
+      togglePakaianMode();
+      setPakaianDropdown('umum', '');
       setPakaianDropdown('lelaki', '');
       setPakaianDropdown('perempuan', '');
       document.getElementById('modal-event-phone').value = '';
@@ -1481,17 +1534,26 @@
         document.getElementById('modal-event-date').value = evt.date && evt.date !== '-' ? formatTarikhClean(evt.date) : '';
         document.getElementById('modal-event-time').value = evt.time || '';
         document.getElementById('modal-event-location').value = evt.location || '';
-        let pLelaki = '', pPerempuan = '';
+        let pLelaki = '', pPerempuan = '', pUmum = '';
         if (evt.pakaian) {
           const mL = evt.pakaian.match(/Lelaki:\s*([^|]+)/i);
           const mP = evt.pakaian.match(/Perempuan:\s*([^|]+)/i);
           if (mL || mP) {
             pLelaki = mL ? mL[1].trim() : '';
             pPerempuan = mP ? mP[1].trim() : '';
+            const rA = document.querySelector('input[name="pakaian_mode"][value="asing"]');
+            if (rA) rA.checked = true;
           } else {
-            pLelaki = evt.pakaian.trim();
+            pUmum = evt.pakaian.trim();
+            const rU = document.querySelector('input[name="pakaian_mode"][value="umum"]');
+            if (rU) rU.checked = true;
           }
+        } else {
+          const rA = document.querySelector('input[name="pakaian_mode"][value="asing"]');
+          if (rA) rA.checked = true;
         }
+        togglePakaianMode();
+        setPakaianDropdown('umum', pUmum);
         setPakaianDropdown('lelaki', pLelaki);
         setPakaianDropdown('perempuan', pPerempuan);
         document.getElementById('modal-event-phone').value = cleanPhoneNumber(evt.adminPhone);
@@ -1536,13 +1598,19 @@
         return res;
       };
 
-      const pL = getSelectedPakaian('lelaki');
-      const pP = getSelectedPakaian('perempuan');
-
-      const listPakaian = [];
-      if (pL) listPakaian.push(`Lelaki: ${pL}`);
-      if (pP) listPakaian.push(`Perempuan: ${pP}`);
-      const pakaian = listPakaian.join(' | ');
+      const modeRadio = document.querySelector('input[name="pakaian_mode"]:checked');
+      const pakaianMode = modeRadio ? modeRadio.value : 'asing';
+      let pakaian = '';
+      if (pakaianMode === 'umum') {
+        pakaian = getSelectedPakaian('umum');
+      } else {
+        const pL = getSelectedPakaian('lelaki');
+        const pP = getSelectedPakaian('perempuan');
+        const listPakaian = [];
+        if (pL) listPakaian.push(`Lelaki: ${pL}`);
+        if (pP) listPakaian.push(`Perempuan: ${pP}`);
+        pakaian = listPakaian.join(' | ');
+      }
       
       let rawPhone = document.getElementById('modal-event-phone').value.trim();
       rawPhone = rawPhone.replace(/[^0-9]/g, '');
