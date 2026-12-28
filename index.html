@@ -1416,6 +1416,10 @@
         }
       }
       const tambahanWaText = (namaTambahanSummary && namaTambahanSummary !== '-') ? `\n• *Pasangan/Wakil:* ${namaTambahanSummary}` : '';
+      const allowBerduaWa = selectedEvent.allowBerdua !== undefined ? selectedEvent.allowBerdua : true;
+      const allowWakilWa = selectedEvent.allowWakil !== undefined ? selectedEvent.allowWakil : true;
+      const showJenisWa = (kategoriSummary && kategoriSummary.trim() !== '' && kategoriSummary !== '-') && (selectedEvent.hasSesi || allowBerduaWa || allowWakilWa);
+      const jenisWaText = showJenisWa ? `\n• *Jenis Kehadiran:* ${kategoriSummary}` : '';
       const hariTarikhText = selectedEvent.day ? `${selectedEvent.day}, ${formatTarikhClean(selectedEvent.date)}` : formatTarikhClean(selectedEvent.date);
 
       const waMsg = `📢 *PENGESAHAN KEHADIRAN MAJLIS*\n` +
@@ -1430,8 +1434,7 @@
                     `• *Agensi:* ${agensi}\n` +
                     `• *No. Telefon:* ${displayPhone}\n\n` +
                     `✅ *STATUS KEHADIRAN*\n` +
-                    `• *Status:* ${statusOverall}${sesiWhatsappText}\n` +
-                    `• *Jenis Kehadiran:* ${kategoriSummary}${tambahanWaText}\n\n` +
+                    `• *Status:* ${statusOverall}${sesiWhatsappText}${jenisWaText}${tambahanWaText}\n\n` +
                     `🕒 _Direkod pada: ${time}_`;
 
       const formattedAdminPhone = selectedEvent.adminPhone.replace(/[^0-9]/g, '');
