@@ -133,10 +133,14 @@
 
           <div id="grid-agensi-gred" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div>
+              <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">Jawatan</label>
+              <input type="text" id="input-jawatan" placeholder="Contoh: Pegawai Tadbir / Pengurus" class="w-full px-3.5 sm:px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none text-xs sm:text-sm">
+            </div>
+            <div>
               <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">Agensi / Jabatan / Organisasi</label>
               <input type="text" id="input-agensi" placeholder="Contoh: SUK Kedah / Awam" class="w-full px-3.5 sm:px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none text-xs sm:text-sm">
             </div>
-            <div>
+            <div class="sm:col-span-2">
               <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">Nombor Telefon (WhatsApp) <span class="text-red-500">*</span></label>
               <input type="tel" id="input-phone" required placeholder="Contoh: 012-3456789 atau 0123456789" class="w-full px-3.5 sm:px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none text-xs sm:text-sm">
             </div>
@@ -311,15 +315,53 @@
           <!-- STATUS KEHADIRAN GENERAL (JIKA MAJLIS TIADA SESI) -->
           <div id="container-status-keseluruhan">
             <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">Status Kehadiran <span class="text-red-500">*</span></label>
-            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+            <div id="grid-status-general" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
               <label class="flex items-center justify-center p-3 rounded-xl bg-white border border-slate-300 cursor-pointer hover:bg-slate-50 transition-all">
                 <input type="radio" name="status" value="Hadir" checked onchange="toggleGeneralStatus()" class="w-4 h-4 text-amber-600 focus:ring-amber-500">
                 <span class="ml-2 text-xs sm:text-sm font-bold text-slate-800">Hadir</span>
+              </label>
+              <label id="lbl-status-wakil" class="flex items-center justify-center p-3 rounded-xl bg-white border border-slate-300 cursor-pointer hover:bg-slate-50 transition-all">
+                <input type="radio" name="status" value="Hadir Wakil" onchange="toggleGeneralStatus()" class="w-4 h-4 text-amber-600 focus:ring-amber-500">
+                <span class="ml-2 text-xs sm:text-sm font-bold text-slate-800">Hadir Wakil</span>
               </label>
               <label class="flex items-center justify-center p-3 rounded-xl bg-white border border-slate-300 cursor-pointer hover:bg-slate-50 transition-all">
                 <input type="radio" name="status" value="Tidak Hadir" onchange="toggleGeneralStatus()" class="w-4 h-4 text-amber-600 focus:ring-amber-500">
                 <span class="ml-2 text-xs sm:text-sm font-bold text-slate-800">Tidak Hadir</span>
               </label>
+            </div>
+
+            <!-- Kotak Nama Wakil (muncul bila pilih Hadir Wakil) -->
+            <div id="box-nama-wakil-status" class="hidden mt-3 p-3.5 rounded-xl bg-slate-200/70 border border-slate-300">
+              <label class="block text-xs font-bold text-slate-800 mb-1">Nama Wakil <span class="text-red-500">*</span></label>
+              <div class="flex gap-2">
+                <select id="select-gelaran-wakil-status" class="px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                  <option value="Encik">Encik</option>
+                  <option value="Puan">Puan</option>
+                  <option value="Cik">Cik</option>
+                  <option value="YAB">YAB</option>
+                  <option value="YB">YB</option>
+                  <option value="YBm">YBm</option>
+                  <option value="YBhg.">YBhg.</option>
+                  <option value="YAM">YAM</option>
+                  <option value="YM">YM</option>
+                  <option value="Tun">Tun</option>
+                  <option value="Toh Puan">Toh Puan</option>
+                  <option value="Tan Sri">Tan Sri</option>
+                  <option value="Puan Sri">Puan Sri</option>
+                  <option value="Dato' Seri Utama">Dato' Seri Utama</option>
+                  <option value="Dato' Seri">Dato' Seri</option>
+                  <option value="Datuk Seri">Datuk Seri</option>
+                  <option value="Datin Seri">Datin Seri</option>
+                  <option value="Dato'">Dato'</option>
+                  <option value="Datuk">Datuk</option>
+                  <option value="Datin">Datin</option>
+                  <option value="Dr.">Dr.</option>
+                  <option value="Prof.">Prof.</option>
+                  <option value="Tuan Haji">Tuan Haji</option>
+                  <option value="Puan Hajah">Puan Hajah</option>
+                </select>
+                <input type="text" id="input-nama-wakil-status" placeholder="Contoh: Mohd Faiz (Wakil Pengarah)" class="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none text-xs sm:text-sm">
+              </div>
             </div>
           </div>
 
@@ -327,7 +369,7 @@
           <div id="section-kategori" class="space-y-3 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-200/70 border border-slate-300">
             <label class="block text-xs sm:text-sm font-bold text-slate-800">Jenis Kehadiran <span class="text-red-500">*</span></label>
             
-            <div id="grid-kategori-general" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+            <div id="grid-kategori-general" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               <label class="flex items-center p-3 rounded-xl bg-white border border-slate-300 cursor-pointer hover:bg-slate-50">
                 <input type="radio" name="kategori_kehadiran" value="Seorang" checked onchange="updateKategoriUI()" class="w-4 h-4 text-amber-600">
                 <span class="ml-2 text-xs font-bold text-slate-800">Seorang</span>
@@ -338,7 +380,7 @@
                 <span class="ml-2 text-xs font-bold text-slate-800">Berdua (Pasangan)</span>
               </label>
 
-              <label id="lbl-general-wakil" class="flex items-center p-3 rounded-xl bg-white border border-slate-300 cursor-pointer hover:bg-slate-50">
+              <label id="lbl-general-wakil" class="hidden flex items-center p-3 rounded-xl bg-white border border-slate-300 cursor-pointer hover:bg-slate-50">
                 <input type="radio" name="kategori_kehadiran" value="Diwakili" onchange="updateKategoriUI()" class="w-4 h-4 text-amber-600">
                 <span class="ml-2 text-xs font-bold text-slate-800">Hadir Wakil</span>
               </label>
@@ -491,7 +533,7 @@
             </div>
           </div>
 
-          <input type="text" id="search-input" onkeyup="renderAttendanceTable()" placeholder="Cari nama, gred, agensi, sesi, wakil..." class="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
+          <input type="text" id="search-input" onkeyup="renderAttendanceTable()" placeholder="Cari nama, jawatan, gred, agensi, sesi, wakil..." class="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
 
           <div class="overflow-x-auto rounded-xl sm:rounded-2xl border border-slate-300 bg-white shadow-sm">
             <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
@@ -503,6 +545,7 @@
                   <th class="p-3">Masa Rekod</th>
                   <th class="p-3">Majlis</th>
                   <th class="p-3">Nama Tetamu</th>
+                  <th class="p-3">Jawatan</th>
                   <th class="p-3">Gred</th>
                   <th class="p-3">Agensi</th>
                   <th class="p-3">No. Tel</th>
@@ -711,6 +754,10 @@
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama Tetamu (Berserta Gelaran) <span class="text-red-500">*</span></label>
           <input type="text" id="edit-record-nama" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
         </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Jawatan</label>
+          <input type="text" id="edit-record-jawatan" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
+        </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Gred Jawatan</label>
@@ -734,6 +781,7 @@
             <label class="block text-xs font-bold text-slate-700 mb-1">Status Kehadiran</label>
             <select id="edit-record-status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none font-bold">
               <option value="Hadir">Hadir</option>
+              <option value="Hadir Wakil">Hadir Wakil</option>
               <option value="Tidak Hadir">Tidak Hadir</option>
             </select>
           </div>
@@ -1224,20 +1272,32 @@
           document.querySelector('input[name="opt_penutup"][value="Tidak Hadir"]').checked = true;
         }
 
+        const lblStatusWakil = document.getElementById('lbl-status-wakil');
+        const gridStatusGen = document.getElementById('grid-status-general');
+        if (lblStatusWakil) lblStatusWakil.classList.toggle('hidden', !allowWakil);
+        if (gridStatusGen) {
+          gridStatusGen.className = allowWakil
+            ? 'grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3'
+            : 'grid grid-cols-2 gap-3 sm:gap-4';
+        }
+        const curStatus = document.querySelector('input[name="status"]:checked');
+        if (curStatus && curStatus.value === 'Hadir Wakil' && !allowWakil) {
+          document.querySelector('input[name="status"][value="Hadir"]').checked = true;
+        }
+
         const lblGenBerdua = document.getElementById('lbl-general-berdua');
         const lblGenWakil  = document.getElementById('lbl-general-wakil');
         const gridGenKat   = document.getElementById('grid-kategori-general');
 
         if (lblGenBerdua) lblGenBerdua.classList.toggle('hidden', !allowBerdua);
-        if (lblGenWakil)  lblGenWakil.classList.toggle('hidden', !allowWakil);
+        if (lblGenWakil)  lblGenWakil.classList.add('hidden');
 
-        const activeCount = 1 + (allowBerdua ? 1 : 0) + (allowWakil ? 1 : 0);
         if (gridGenKat) {
-          gridGenKat.className = `grid grid-cols-1 sm:grid-cols-${activeCount} gap-2.5 sm:gap-3`;
+          gridGenKat.className = `grid grid-cols-1 sm:grid-cols-${allowBerdua ? 2 : 1} gap-2.5 sm:gap-3`;
         }
 
         const curGenKat = document.querySelector('input[name="kategori_kehadiran"]:checked');
-        if (curGenKat && ((curGenKat.value === 'Berdua' && !allowBerdua) || (curGenKat.value === 'Diwakili' && !allowWakil))) {
+        if (curGenKat && ((curGenKat.value === 'Berdua' && !allowBerdua) || curGenKat.value === 'Diwakili')) {
           document.querySelector('input[name="kategori_kehadiran"][value="Seorang"]').checked = true;
         }
 
@@ -1253,7 +1313,6 @@
         } else {
           containerSesi.classList.add('hidden');
           containerGeneralStatus.classList.remove('hidden');
-          sectionGeneralKategori.classList.remove('hidden');
           toggleGeneralStatus();
           updateKategoriUI();
         }
@@ -1309,16 +1368,30 @@
 
     function toggleGeneralStatus() {
       const statusRadio = document.querySelector('input[name="status"]:checked');
+      const statusVal = statusRadio ? statusRadio.value : 'Hadir';
       const secKategori = document.getElementById('section-kategori');
+      const boxWakilStatus = document.getElementById('box-nama-wakil-status');
+      const inputWakilStatus = document.getElementById('input-nama-wakil-status');
       const select = document.getElementById('select-event');
       const evt = select ? events.find(e => e.id === select.value) : null;
       const allowBerdua = evt ? (evt.allowBerdua !== undefined ? evt.allowBerdua : true) : true;
-      const allowWakil = evt ? (evt.allowWakil !== undefined ? evt.allowWakil : true) : true;
 
-      if (statusRadio && statusRadio.value === 'Hadir' && (allowBerdua || allowWakil)) {
-        secKategori.classList.remove('hidden');
+      if (statusVal === 'Hadir') {
+        if (boxWakilStatus) boxWakilStatus.classList.add('hidden');
+        if (inputWakilStatus) { inputWakilStatus.required = false; inputWakilStatus.value = ''; }
+        if (allowBerdua) {
+          secKategori.classList.remove('hidden');
+        } else {
+          secKategori.classList.add('hidden');
+        }
+      } else if (statusVal === 'Hadir Wakil') {
+        secKategori.classList.add('hidden');
+        if (boxWakilStatus) boxWakilStatus.classList.remove('hidden');
+        if (inputWakilStatus) inputWakilStatus.required = true;
       } else {
         secKategori.classList.add('hidden');
+        if (boxWakilStatus) boxWakilStatus.classList.add('hidden');
+        if (inputWakilStatus) { inputWakilStatus.required = false; inputWakilStatus.value = ''; }
       }
     }
 
@@ -1416,6 +1489,11 @@
             const gelaranTambahan = document.getElementById('select-gelaran-tambahan').value;
             namaTambahanSummary = rawNamaTambahan ? `${gelaranTambahan} ${rawNamaTambahan}` : '-';
           }
+        } else if (statusOverall === 'Hadir Wakil') {
+          kategoriSummary = 'Diwakili';
+          const rawNamaWakil = document.getElementById('input-nama-wakil-status').value.trim();
+          const gelaranWakil = document.getElementById('select-gelaran-wakil-status').value;
+          namaTambahanSummary = rawNamaWakil ? `${gelaranWakil} ${rawNamaWakil}` : '-';
         } else {
           kategoriSummary = '-';
           namaTambahanSummary = '-';
@@ -1425,6 +1503,7 @@
       const gelaran = document.getElementById('select-gelaran').value;
       const namaAsal = document.getElementById('input-nama').value;
       const namaPenuh = `${gelaran} ${namaAsal}`;
+      const jawatan = document.getElementById('input-jawatan').value.trim() || '-';
       const agensi = document.getElementById('input-agensi').value || '-';
       const gred = selectedEvent.hasGred ? document.getElementById('select-gred').value : '-';
 
@@ -1449,6 +1528,7 @@
         adminPhone: selectedEvent.adminPhone,
         gelaran,
         nama: namaPenuh,
+        jawatan,
         gred,
         agensi,
         phone: phone,
@@ -1462,6 +1542,7 @@
       attendanceRecords.unshift(newRecord);
       appendRecordToCloud(newRecord);
 
+      const jawatanWaText = (jawatan && jawatan !== '-') ? `\n• *Jawatan:* ${jawatan}` : '';
       const gredText = (selectedEvent.hasGred && gred !== '-') ? `\n• *Gred:* ${gred}` : '';
       const sesiWhatsappText = selectedEvent.hasSesi ? `\n• *Sesi:* ${sesiText}` : '';
       let pakaianWhatsappText = '';
@@ -1491,7 +1572,7 @@
                     `• *Masa:* ${selectedEvent.time || '-'}\n` +
                     `• *Tempat:* ${selectedEvent.location || '-'}${pakaianWhatsappText}\n\n` +
                     `👤 *MAKLUMAT TETAMU*\n` +
-                    `• *Nama:* ${namaPenuh}${gredText}\n` +
+                    `• *Nama:* ${namaPenuh}${jawatanWaText}${gredText}\n` +
                     `• *Agensi:* ${agensi}\n` +
                     `• *No. Telefon:* ${displayPhone}\n\n` +
                     `✅ *STATUS KEHADIRAN*\n` +
@@ -1758,6 +1839,7 @@
       if (rec) {
         document.getElementById('edit-record-id').value = rec.id;
         document.getElementById('edit-record-nama').value = rec.nama;
+        document.getElementById('edit-record-jawatan').value = rec.jawatan || '';
         document.getElementById('edit-record-gred').value = rec.gred || '';
         document.getElementById('edit-record-agensi').value = rec.agensi || '';
         document.getElementById('edit-record-phone').value = cleanPhoneNumber(rec.phone);
@@ -1778,6 +1860,7 @@
       const rec = attendanceRecords.find(r => String(r.id) === String(id));
       if (rec) {
         rec.nama = document.getElementById('edit-record-nama').value.trim();
+        rec.jawatan = document.getElementById('edit-record-jawatan').value.trim() || '-';
         rec.gred = document.getElementById('edit-record-gred').value.trim() || '-';
         rec.agensi = document.getElementById('edit-record-agensi').value.trim() || '-';
         
@@ -2090,11 +2173,11 @@
       let filtered = getFilteredRecords();
 
       document.getElementById('stat-total').textContent = filtered.length;
-      document.getElementById('stat-hadir').textContent = filtered.filter(r => r.status === 'Hadir').length;
+      document.getElementById('stat-hadir').textContent = filtered.filter(r => r.status === 'Hadir' || r.status === 'Hadir Wakil').length;
       document.getElementById('stat-absent').textContent = filtered.filter(r => r.status === 'Tidak Hadir').length;
 
       if (filtered.length === 0) {
-        const colSpanCount = isRecordSelectMode ? 12 : 11;
+        const colSpanCount = isRecordSelectMode ? 13 : 12;
         tbody.innerHTML = `<tr><td colspan="${colSpanCount}" class="p-6 text-center text-slate-400">Tiada rekod kehadiran dijumpai.</td></tr>`;
         updateRecordBulkUI();
         return;
@@ -2119,11 +2202,16 @@
             </td>`
           : '';
 
+        const statusBadgeClass = r.status === 'Hadir'
+          ? 'bg-emerald-100 text-emerald-800'
+          : (r.status === 'Hadir Wakil' ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
+
         tr.innerHTML = `
           ${checkboxTd}
           <td class="p-3 text-slate-500 whitespace-nowrap">${r.time}</td>
           <td class="p-3 font-semibold text-slate-900">${r.eventName}</td>
           <td class="p-3 font-bold text-slate-900">${r.nama}</td>
+          <td class="p-3 text-slate-700">${r.jawatan || '-'}</td>
           <td class="p-3 font-medium text-amber-800">${r.gred || '-'}</td>
           <td class="p-3 text-slate-600">${r.agensi}</td>
           <td class="p-3 text-slate-600 font-mono">${displayPhone}</td>
@@ -2131,7 +2219,7 @@
           <td class="p-3 font-semibold text-amber-700">${r.kategori || 'Seorang'}</td>
           <td class="p-3 text-slate-600">${r.namaTambahan || '-'}</td>
           <td class="p-3">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Hadir' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusBadgeClass}">
               ${r.status}
             </span>
           </td>
@@ -2162,6 +2250,7 @@
       if (searchQuery) {
         filtered = filtered.filter(r => 
           r.nama.toLowerCase().includes(searchQuery) ||
+          (r.jawatan && r.jawatan.toLowerCase().includes(searchQuery)) ||
           (r.gred && r.gred.toLowerCase().includes(searchQuery)) ||
           r.agensi.toLowerCase().includes(searchQuery) ||
           cleanPhoneNumber(r.phone).includes(searchQuery) ||
@@ -2189,11 +2278,12 @@
         return;
       }
 
-      const headers = ["Waktu Tarikh Rekod", "Nama Majlis", "Gelaran & Nama Tetamu", "Gred Jawatan", "Agensi/Jabatan", "No. Telefon", "Status Sesi Dipilih", "Status Keseluruhan", "Bentuk Kehadiran", "Nama Pasangan/Wakil"];
+      const headers = ["Waktu Tarikh Rekod", "Nama Majlis", "Gelaran & Nama Tetamu", "Jawatan", "Gred Jawatan", "Agensi/Jabatan", "No. Telefon", "Status Sesi Dipilih", "Status Keseluruhan", "Bentuk Kehadiran", "Nama Pasangan/Wakil"];
       const rows = filtered.map(r => [
         `"${r.time}"`,
         `"${r.eventName}"`,
         `"${r.nama}"`,
+        `"${r.jawatan || '-'}"`,
         `"${r.gred || '-'}"`,
         `"${r.agensi}"`,
         `"${cleanPhoneNumber(r.phone)}"`,
@@ -2233,13 +2323,14 @@
       doc.text("Sistem Kehadiran Majlis Rasmi Negeri Kedah Darul Aman", 14, 21);
       doc.text(`Tarikh Cetakan: ${formatMasaMelayu(new Date())}`, 14, 26);
 
-      const headers = [["Bil", "Masa Rekod", "Majlis", "Nama Tetamu", "Gred", "Agensi/Jabatan", "No. Tel", "Status Sesi Dipilih", "Bentuk", "Wakil/Pasangan", "Status"]];
+      const headers = [["Bil", "Masa Rekod", "Majlis", "Nama Tetamu", "Jawatan", "Gred", "Agensi/Jabatan", "No. Tel", "Status Sesi Dipilih", "Bentuk", "Wakil/Pasangan", "Status"]];
       
       const data = filtered.map((r, index) => [
         index + 1,
         r.time,
         r.eventName,
         r.nama,
+        r.jawatan || '-',
         r.gred || '-',
         r.agensi || '-',
         cleanPhoneNumber(r.phone),
@@ -2254,25 +2345,28 @@
         head: headers,
         body: data,
         theme: 'grid',
-        headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8 },
-        bodyStyles: { fontSize: 7.5 },
+        headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 7.5 },
+        bodyStyles: { fontSize: 7 },
         columnStyles: {
-          0: { cellWidth: 8, halign: 'center' },
-          1: { cellWidth: 26 },
-          2: { cellWidth: 40 },
-          3: { cellWidth: 40, fontStyle: 'bold' },
-          4: { cellWidth: 18 },
-          5: { cellWidth: 25 },
+          0: { cellWidth: 7, halign: 'center' },
+          1: { cellWidth: 23 },
+          2: { cellWidth: 35 },
+          3: { cellWidth: 35, fontStyle: 'bold' },
+          4: { cellWidth: 24 },
+          5: { cellWidth: 15 },
           6: { cellWidth: 22 },
-          7: { cellWidth: 40 },
-          8: { cellWidth: 22 },
-          9: { cellWidth: 25 },
-          10: { cellWidth: 18, halign: 'center', fontStyle: 'bold' }
+          7: { cellWidth: 20 },
+          8: { cellWidth: 34 },
+          9: { cellWidth: 18 },
+          10: { cellWidth: 24 },
+          11: { cellWidth: 18, halign: 'center', fontStyle: 'bold' }
         },
         didParseCell: function(data) {
-          if (data.section === 'body' && data.column.index === 10) {
+          if (data.section === 'body' && data.column.index === 11) {
             if (data.cell.raw === 'Hadir') {
               data.cell.styles.textColor = [16, 185, 129];
+            } else if (data.cell.raw === 'Hadir Wakil') {
+              data.cell.styles.textColor = [37, 99, 235];
             } else {
               data.cell.styles.textColor = [225, 29, 72];
             }
